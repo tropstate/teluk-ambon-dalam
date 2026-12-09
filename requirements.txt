@@ -1,0 +1,13 @@
+numpy
+scipy
+pandas
+pyyaml
+matplotlib
+utide        # analisis harmonik pasut
+gsw          # TEOS-10 densitas
+xarray
+netCDF4
+rasterio     # BATNAS GeoTIFF
+copernicusmarine  # D3/D4/D5/D6
+cdsapi       # D7 ERA5
+pyTMD        # D2 TPXO/FES
