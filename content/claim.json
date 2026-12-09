@@ -1,0 +1,17 @@
+{
+  "klaim": "Teluk Ambon Dalam tercemar karena ambang menghalangi pertukaran air.",
+  "putusan": "BENAR SEBAGIAN",
+  "alasan": "Ambang tidak menghalangi pertukaran lapisan atas (pasut membilasnya dalam {{Tf_purnama}}–{{Tf_rata}} hari), tetapi membatasi pembaruan air di bawah kedalaman ambang yang hanya terjadi pada musim tertentu. Klaim juga mengabaikan sumber pencemar dari darat, yang tidak dapat diuji dengan data publik ini.",
+  "bukti": [
+    {"judul": "Lapisan atas terbilas cepat oleh pasut",
+     "isi": "Prisma pasut purnama ≈ {{prisma_juta}} juta m³ ({{PV_persen}}% volume teluk) → flushing time {{Tf_purnama}} hari. Ambang tidak menahan pertukaran pasut.",
+     "tautan": {"bagian": "deret", "fokus": "tide"}},
+    {"judul": "Ambang teraduk, cekungan bisa berlapis",
+     "isi": "log₁₀(h/U³) di ambang {{sh_ambang}} vs cekungan {{sh_cekungan}}. Air di bawah kedalaman ambang tidak ikut terbilas pasut.",
+     "tautan": {"bagian": "kalkulator", "fokus": "SH"}},
+    {"judul": "Pembaruan air dasar bersifat musiman",
+     "isi": "Termoklin luar teluk paling dangkal ({{ztc_min}} m) pada {{bulan_ztc_min}}; air lebih padat di kedalaman ambang pada {{bulan_pembaruan}}.",
+     "tautan": {"bagian": "peta", "lapisan": "rho_ambang", "bulan": 7}}
+  ],
+  "batas": "Tidak ada data oksigen atau beban limbah dalam dataset publik; hubungan sebab ke 'tercemar' memerlukan pengukuran lapangan."
+}

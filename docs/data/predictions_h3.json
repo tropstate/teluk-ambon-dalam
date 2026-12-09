@@ -1,0 +1,15 @@
+{
+  "catatan": "CONTOH — ganti dengan prediksi dari proposal H3 lalu beri tag git 'proposal-h3'. Jangan diubah setelah H3.",
+  "dikunci": "2026-12-03",
+  "prediksi": [
+    {"besaran": "T₀ teluk dalam", "token": "T0_dalam_menit", "prediksi": 30, "satuan": "menit", "dasar": "4L/√(gh), L≈6 km, h≈20 m dari literatur"},
+    {"besaran": "Tunggang pasut purnama", "token": "tunggang_purnama", "prediksi": 2.0, "satuan": "m", "dasar": "TPXO9 (D2) di mulut teluk"},
+    {"besaran": "Flushing time (purnama)", "token": "Tf_purnama", "prediksi": 7, "satuan": "hari", "dasar": "Prisma pasut, b = 0.3"},
+    {"besaran": "log₁₀(h/U³) ambang", "token": "sh_ambang", "prediksi": 1.5, "satuan": "-", "dasar": "U ~ 0.5 m/s, h ~ 12 m"},
+    {"besaran": "Termoklin luar terdangkal", "token": "ztc_min", "prediksi": 60, "satuan": "m", "dasar": "Upwelling Laut Banda musim timur"}
+  ],
+  "penjelasan_selisih": {
+    "T0_dalam_menit": "Tulis penjelasan selisih di sini setelah data keluar.",
+    "Tf_purnama": "Tulis penjelasan selisih di sini."
+  }
+}

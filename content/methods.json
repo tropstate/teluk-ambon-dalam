@@ -1,0 +1,16 @@
+{
+  "langkah": [
+    "Unduh data D1–D9 (scripts/download.py) dan catat produk, ID, versi, domain, periode, tanggal unduh.",
+    "D1: QC (gap eksplisit, spike median±5·MAD, datum = MSL periode), analisis harmonik utide dengan koreksi nodal.",
+    "Residu = observasi − prediksi harmonik; filter Godin (24-24-25 jam) untuk sinyal > 2 hari; spektrum Welch.",
+    "D8: luas, volume, kedalaman rata-rata teluk dalam (poligon) dan penampang transek ambang.",
+    "D6/D9: klimatologi bulanan T, S di luar teluk → ρ (TEOS-10), N², kedalaman termoklin, ρ pada kedalaman ambang.",
+    "Hitungan B3 dengan scripts/oceanlib.py → docs/data/results.json; dashboard dan PPT membaca berkas yang sama."
+  ],
+  "keterbatasan": [
+    "GLORYS 1/12° (~9 km) tidak meresolusi Teluk Ambon Dalam; profil hanya mewakili air di luar teluk.",
+    "Metode prisma pasut mengasumsikan teluk tercampur sempurna; tidak berlaku untuk air di bawah ambang.",
+    "Kecepatan di ambang diturunkan dari prisma (aliran sinusoidal), bukan diukur.",
+    "Tidak ada data oksigen terlarut atau beban limbah publik untuk teluk dalam."
+  ]
+}

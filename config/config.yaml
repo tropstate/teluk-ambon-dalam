@@ -1,0 +1,61 @@
+# =====================================================================
+# Konfigurasi Kelompok 14 — Teluk Ambon Dalam
+# Semua masukan hitungan ada di sini. Setiap nilai WAJIB punya `sumber`.
+# status: DEMO  = angka contoh orde-besaran, BUKAN data -> harus diganti
+#         DATA  = dihitung dari data yang diunduh (diisi otomatis oleh pipeline)
+#         LIT   = dari literatur (tulis sitasi lengkap & halaman di `sumber`)
+# =====================================================================
+
+proyek:
+  judul: "Teluk Ambon Dalam: pertukaran air di balik ambang"
+  kelompok: 14
+  repo_url: "https://github.com/tropstate/teluk-ambon-dalam"
+  dashboard_url: "https://tropstate.github.io/teluk-ambon-dalam/"
+  anggota:            # pembagian kerja (komponen 8 dashboard)
+    - {nama: "Anggota 1", tugas: "D1 muka laut: QC, harmonik pasut, filter, spektrum"}
+    - {nama: "Anggota 2", tugas: "D8 batimetri: luas, volume, penampang ambang; hitungan T0 & prisma"}
+    - {nama: "Anggota 3", tugas: "D6/D9 profil T-S di luar teluk: termoklin, N2, densitas di kedalaman ambang"}
+    - {nama: "Anggota 4", tugas: "D7 angin + D2 pasut model; dashboard, peta, ringkasan pemangku kepentingan"}
+
+domain: {lon_min: 128.0, lon_max: 128.3, lat_min: -3.8, lat_max: -3.6}
+periode: {mulai: "2019-01-01", selesai: "2023-12-31"}   # sesuaikan dengan ketersediaan D1
+
+# Titik-titik penting (lintang negatif = LS). Koordinat ambang & teluk dalam:
+# tetapkan dari D8 (BATNAS) — nilai di bawah hanya perkiraan awal.
+titik:
+  ambang:        {nama: "Ambang Galala–Poka", lat: -3.645, lon: 128.197, peran: "ambang"}
+  teluk_dalam:   {nama: "Cekungan Teluk Ambon Dalam", lat: -3.655, lon: 128.235, peran: "cekungan"}
+  teluk_luar:    {nama: "Teluk Ambon Luar", lat: -3.700, lon: 128.130, peran: "teluk luar"}
+  profil_luar:   {nama: "Titik profil D6/D9 (mulut teluk luar)", lat: -3.790, lon: 128.050, peran: "profil"}
+  stasiun_pasut: {nama: "Stasiun pasut Ambon (D1)", lat: -3.690, lon: 128.180, peran: "stasiun"}
+
+# Transek ambang (untuk penampang dari BATNAS) — dua ujung garis melintang selat
+transek_ambang:
+  - {lat: -3.6400, lon: 128.1950}
+  - {lat: -3.6490, lon: 128.1990}
+
+# Poligon kasar Teluk Ambon Dalam (sel BATNAS berair di dalam poligon dihitung
+# sebagai teluk dalam). Rapikan di QGIS lalu salin koordinatnya ke sini.
+poligon_teluk_dalam:
+  - [128.198, -3.640]
+  - [128.290, -3.620]
+  - [128.300, -3.660]
+  - [128.250, -3.680]
+  - [128.200, -3.652]
+
+masukan:
+  # ---- geometri (B3 no. 1–3). Pipeline menimpa dari D8 bila berkas BATNAS ada ----
+  L_dalam:     {nilai: 6000,    satuan: "m",  status: DEMO, sumber: "DEMO — ukur dari D8: panjang sumbu ambang→kepala teluk"}
+  h_dalam:     {nilai: 25,      satuan: "m",  status: DEMO, sumber: "DEMO — kedalaman rata-rata cekungan dari D8"}
+  A_dalam:     {nilai: 1.1e7,   satuan: "m2", status: DEMO, sumber: "DEMO — luas permukaan teluk dalam dari D8"}
+  V_dalam:     {nilai: 2.75e8,  satuan: "m3", status: DEMO, sumber: "DEMO — volume teluk dalam dari D8 (A x h)"}
+  L_luar:      {nilai: 20000,   satuan: "m",  status: DEMO, sumber: "DEMO — panjang teluk luar dari D8"}
+  h_luar:      {nilai: 300,     satuan: "m",  status: DEMO, sumber: "DEMO — kedalaman rata-rata teluk luar dari D8"}
+  h_ambang:    {nilai: 12,      satuan: "m",  status: DEMO, sumber: "DEMO — kedalaman maksimum di transek ambang (D8)"}
+  W_ambang:    {nilai: 400,     satuan: "m",  status: DEMO, sumber: "DEMO — lebar selat Galala–Poka (D8)"}
+  Ac_ambang:   {nilai: 3000,    satuan: "m2", status: DEMO, sumber: "DEMO — luas penampang transek ambang (D8)"}
+  Ac_cekungan: {nilai: 60000,   satuan: "m2", status: DEMO, sumber: "DEMO — luas penampang melintang tengah cekungan (D8)"}
+  # ---- parameter pilihan (jelaskan alasannya di laporan) ----
+  b_return:    {nilai: 0.3,     satuan: "-",  status: LIT,  sumber: "Pilihan: fraksi aliran balik 0.3 (rentang umum 0.1–0.5); uji sensitivitas di kalkulator"}
+  sh_kritis:   {nilai: 2.7,     satuan: "log10(m s^-3)", status: LIT, sumber: "Kriteria Simpson–Hunter, nilai kritis SI ~2.7 — tulis sitasi buku/kuliah yang Anda pakai"}
+  # tunggang pasut diambil otomatis dari hasil harmonik D1 (2*(M2+S2) dst.)

@@ -1,0 +1,12 @@
+{
+  "catatan": "Isi setiap baris saat mengunduh. scripts/download.py menambah baris otomatis ke data/raw/manifest.json — salin ke sini.",
+  "data": [
+    {"kode": "D1", "produk": "Muka laut stasiun Ambon", "id": "BIG Ina Sea Level / UHSLC (isi ID stasiun)", "versi": "", "domain": "titik stasiun", "periode": "", "unduh": "", "dipakai_untuk": "harmonik, tunggang, residu, spektrum"},
+    {"kode": "D2", "produk": "Pasut model", "id": "TPXO9 / FES2022 via pyTMD", "versi": "", "domain": "128–128.3°BT, 3.6–3.8°LS", "periode": "", "unduh": "", "dipakai_untuk": "pembanding harmonik, arus pasut di ambang"},
+    {"kode": "D4", "produk": "SPL", "id": "CMEMS OSTIA (isi dataset ID)", "versi": "", "domain": "128–128.3°BT, 3.6–3.8°LS", "periode": "", "unduh": "", "dipakai_untuk": "musim SPL di peta"},
+    {"kode": "D6", "produk": "Reanalisis laut 3D", "id": "CMEMS GLORYS12 (isi dataset ID)", "versi": "", "domain": "titik profil luar teluk", "periode": "", "unduh": "", "dipakai_untuk": "termoklin, N², ρ di kedalaman ambang"},
+    {"kode": "D7", "produk": "Angin 10 m", "id": "ERA5 single levels (Copernicus CDS)", "versi": "", "domain": "128–128.3°BT, 3.6–3.8°LS", "periode": "", "unduh": "", "dipakai_untuk": "musim angin, lag-korelasi"},
+    {"kode": "D8", "produk": "Batimetri", "id": "BATNAS (BIG) / GEBCO", "versi": "", "domain": "128.15–128.32°BT, 3.60–3.70°LS", "periode": "-", "unduh": "", "dipakai_untuk": "luas, volume, penampang ambang"},
+    {"kode": "D9", "produk": "Profil T/S in situ", "id": "Argo / World Ocean Database", "versi": "", "domain": "Laut Banda dekat mulut teluk", "periode": "", "unduh": "", "dipakai_untuk": "validasi profil GLORYS"}
+  ]
+}
