@@ -145,7 +145,7 @@ function renderSummary() {
 
 /* ================= peta ================= */
 let map, lay = {}, legendDiv, playTimer;
-const LAYERS = [["bathy", "Batimetri BATNAS (D8)", true], ["sst", "Suhu permukaan OSTIA (D4)", true], ["angin", "Angin 10 m ERA5 (D7)", true],
+const LAYERS = [["bathy", "Batimetri BATNAS (D8)", true], ["sst", "Suhu permukaan OSTIA (D4)", false], ["angin", "Angin 10 m ERA5 (D7)", true],
   ["arus", "Arus permukaan GLORYS (D6)", false], ["rho", "ρ di kedalaman ambang (D6)", true]];
 function renderMap() {
   const S = D.sites, dm = S.domain;
@@ -155,13 +155,13 @@ function renderMap() {
   L.control.layers({ "Citra satelit": esri, "OpenStreetMap": osm }, {}, { position: "bottomleft" }).addTo(map);
   L.control.scale({ imperial: false, position: "bottomleft" }).addTo(map);
   const grat = L.layerGroup().addTo(map);
-  for (let lon = 127.95; lon <= 128.351; lon += 0.05) {
+  for (let lon = 128.0; lon <= 128.301; lon += 0.05) {
     L.polyline([[-3.95, lon], [-3.45, lon]], { color: "#fff", weight: 0.6, opacity: 0.35, interactive: false }).addTo(grat);
-    L.marker([dm.lat_min - 0.045, lon], { icon: L.divIcon({ className: "grat-label", html: `${lon.toFixed(2)}°BT`, iconSize: null }), interactive: false }).addTo(grat);
+    L.marker([dm.lat_min - 0.025, lon + 0.002], { icon: L.divIcon({ className: "grat-label", html: `${lon.toFixed(2)}°BT`, iconSize: null }), interactive: false }).addTo(grat);
   }
-  for (let lat = -3.85; lat <= -3.549; lat += 0.05) {
+  for (let lat = -3.8; lat <= -3.599; lat += 0.05) {
     L.polyline([[lat, 127.8], [lat, 128.5]], { color: "#fff", weight: 0.6, opacity: 0.35, interactive: false }).addTo(grat);
-    L.marker([lat, dm.lon_min - 0.035], { icon: L.divIcon({ className: "grat-label", html: `${Math.abs(lat).toFixed(2)}°LS`, iconSize: null }), interactive: false }).addTo(grat);
+    L.marker([lat + 0.004, dm.lon_min + 0.003], { icon: L.divIcon({ className: "grat-label", html: `${Math.abs(lat).toFixed(2)}°LS`, iconSize: null }), interactive: false }).addTo(grat);
   }
   const Coord = L.Control.extend({ onAdd() { this._d = L.DomUtil.create("div", "coord"); this._d.textContent = "bujur, lintang"; return this._d; } });
   const coord = new Coord({ position: "topleft" }).addTo(map);
@@ -216,7 +216,7 @@ function updateMap() {
   const g = M.grid.sst, [lo, hi] = sstRange();
   g.lat.forEach((la, i) => g.lon.forEach((ln, j) => {
     const v = g.nilai[m][i][j]; if (v === null) return;
-    L.rectangle([[la - g.dlat / 2, ln - g.dlon / 2], [la + g.dlat / 2, ln + g.dlon / 2]], { stroke: false, fillColor: ramp(WARM, (v - lo) / (hi - lo)), fillOpacity: 0.55 })
+    L.rectangle([[la - g.dlat / 2, ln - g.dlon / 2], [la + g.dlat / 2, ln + g.dlon / 2]], { stroke: false, fillColor: ramp(WARM, (v - lo) / (hi - lo)), fillOpacity: 0.5 })
       .bindTooltip(`SPL ${fmt(v)} °C (${M.bulan[m]})`).addTo(lay.sst);
   }));
   arrows(lay.angin, M.vektor.angin, m, "#FFFFFF");
@@ -255,9 +255,9 @@ function renderSeason() {
       return `<td data-c="${i}"><div style="background:${c};color:${lum(c) < 140 ? "#fff" : C.ink}" title="${esc(lab)} ${esc(mu.bulan[i])}: ${fmt(x, 3)}">${fmt(x, d)}</div></td>`; }).join("")}</tr>`;
   }).join("");
   const mark = `<tr class="mark"><th class="var">Kesimpulan<small>dari baris di atas</small></th>${mu.bulan.map((b, i) =>
-    `<td data-c="${i}">${isRenew(i) ? '<span class="tag renew">pembaruan</span>' : isCrit(i) ? '<span class="tag crit">kritis</span>' : isStag(i) ? '<span class="tag stag">terperangkap</span>' : ""}</td>`).join("")}</tr>`;
-  $("#calendar").innerHTML = `<table>${head}<tbody>${body}${mark}</tbody></table>
-    <div class="cal-legend"><span style="--c:#D8EFE6">pembaruan: σ₀ di kedalaman ambang > rerata + ½σ</span><span style="--c:#F6E0D5">kritis: 2 bulan indeks Q/U³ tertinggi</span><span style="--c:#E6E1D6">terperangkap: σ₀ < rerata − ½σ</span><span style="--c:none">klik kolom bulan untuk memilih</span></div>`;
+    `<td data-c="${i}">${isRenew(i) ? '<span class="tag renew">pembaruan</span>' : isCrit(i) ? '<span class="tag crit">kritis</span>' : isStag(i) ? '<span class="tag stag">stagnan</span>' : ""}</td>`).join("")}</tr>`;
+  $("#calendar").innerHTML = `<table><colgroup><col style="width:210px">${mu.bulan.map(() => "<col>").join("")}</colgroup>${head}<tbody>${body}${mark}</tbody></table>
+    <div class="cal-legend"><span style="--c:#D8EFE6">pembaruan: σ₀ di kedalaman ambang > rerata + ½σ</span><span style="--c:#F6E0D5">kritis: 2 bulan indeks Q/U³ tertinggi</span><span style="--c:#E6E1D6">stagnan (air dasar terperangkap): σ₀ < rerata − ½σ</span><span style="--c:none">klik kolom bulan untuk memilih</span></div>`;
   document.querySelectorAll("#calendar [data-c]").forEach((c) => { c.style.cursor = "pointer"; c.onclick = () => setMonth(+c.dataset.c); });
   const h = mu.harian;
   Plotly.newPlot("chart-daily", [

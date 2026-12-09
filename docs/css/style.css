@@ -81,9 +81,9 @@ a{color:var(--teal)}
 .wordcount{font-size:13px;color:var(--muted)}
 
 /* ---------- peta ---------- */
-.map-wrap{position:relative}
+.map-wrap{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;align-items:start}
 #map{height:clamp(460px,62vh,640px);border-radius:14px;border:1px solid var(--line);background:#cfe0ea}
-.map-panel{position:absolute;top:14px;max-height:calc(100% - 28px);overflow:auto;right:calc(max(4vw,16px) + 14px);z-index:500;width:250px;background:rgba(251,249,244,.96);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 6px 24px rgba(15,38,56,.18)}
+.map-panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;}
 .mp-month{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--ink2)}
 .mp-month b{font:700 24px var(--head);color:var(--ink)}
 input[type=range]{width:100%;accent-color:var(--teal)}
@@ -92,7 +92,7 @@ input[type=range]{width:100%;accent-color:var(--teal)}
 .layers label{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
 .layers input{width:16px;height:16px;accent-color:var(--teal)}
 .readout{font-size:13px;background:var(--tint);border-radius:8px;padding:9px 10px;line-height:1.45}
-.legend{font:12px var(--body);color:var(--ink)}
+.legend{font:12px var(--body);color:var(--ink);border-top:1px solid var(--line);padding-top:10px}
 .legend .bar{height:9px;border-radius:3px;margin:4px 0 2px}
 .legend .ends{display:flex;justify-content:space-between}
 .legend .row{margin-bottom:6px}
@@ -102,10 +102,10 @@ input[type=range]{width:100%;accent-color:var(--teal)}
 
 /* ---------- kalender musim ---------- */
 .cal{overflow-x:auto}
-.cal table{min-width:760px;table-layout:fixed}
-.cal th.var{width:190px}
+.cal table{min-width:900px;table-layout:fixed}
+.cal th.var{width:220px}
 .cal th,.cal td{text-align:center;padding:0;border:0}
-.cal th.var{text-align:left;font:600 13px var(--body);color:var(--ink2);padding:6px 12px 6px 0;white-space:nowrap;background:none}
+.cal th.var{text-align:left;font:600 13px/1.25 var(--body);color:var(--ink2);padding:6px 14px 6px 0;white-space:normal;background:none}
 .cal th.var small{display:block;font-weight:400;color:var(--muted)}
 .cal thead th{font:600 13px var(--body);color:var(--ink2);padding:0 0 8px;background:none}
 .cal td div{margin:2px;border-radius:5px;height:38px;display:flex;align-items:center;justify-content:center;font:600 12px var(--body);font-variant-numeric:tabular-nums}
@@ -179,6 +179,6 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 @media (max-width:900px){
   .hero-top,.two-col,.calc-grid,.calcs,.evidence,.sum-grid{grid-template-columns:minmax(0,1fr)}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .map-panel{position:static;width:auto;margin-top:12px}
+  .map-wrap{grid-template-columns:minmax(0,1fr)}
   .verdict-row{flex-direction:column;align-items:flex-start}
 }

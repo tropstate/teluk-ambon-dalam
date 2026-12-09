@@ -473,7 +473,7 @@ def main():
                  angin_v=[r(np.nanmean(np.array(wind["v"][i], float)), 2) for i in range(12)],
                  msl=harm["msl_bulanan"], stabilitas=r(idx_stab, 2), kritis=KRITIS, ambang_rho=r(prof["thr"], 3), harian=daily)
     dump("monthly.json", dict(bulan=MONTHS, grid=dict(sst=dict(label="Suhu permukaan laut (OSTIA)", satuan="°C", **sstg)),
-                              vektor=dict(angin=dict(label="Angin 10 m (ERA5)", satuan="m/s", skala=0.018, **wind),
+                              vektor=dict(angin=dict(label="Angin 10 m (ERA5)", satuan="m/s", skala=0.009, **wind),
                                           arus=dict(label="Arus permukaan (GLORYS)", satuan="m/s", skala=0.25, **cur)),
                               musim=musim))
     dump("sites.json", dict(titik=P, mulut=CFG["mulut_teluk_luar"], domain=CFG["domain"]))
