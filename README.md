@@ -4,16 +4,15 @@ Dashboard WebGIS (GitHub Pages, tanpa login) + pipeline Python + PPT untuk tugas
 **Satu sumber angka:** `scripts/pipeline.py` menulis `docs/data/*.json` → dashboard dan PPT membaca berkas yang sama.
 Tidak ada angka hasil yang diketik tangan di HTML/JS/PPT.
 
-> Saat ini repositori berisi **data DEMO (sintetis)** agar tampilan bisa diuji. Dashboard dan PPT menampilkan label
-> "DEMO" sampai pipeline dijalankan dengan data asli (`python scripts/pipeline.py` tanpa `--demo`).
+> Data: D1 UHSLC Ambon (Sep 2025–Agu 2026), D4 OSTIA, D6 GLORYS bulanan & harian, D7 ERA5 (2025), D8 BATNAS v1.0. Profil WOD (D9) yang diunduh berada di Samudra Hindia sehingga tidak dipakai.
 
 ## Struktur
 
 ```
-config/config.yaml     masukan hitungan + sumbernya (status DEMO/DATA/LIT), titik, transek ambang, poligon teluk
+config/config.yaml     masukan hitungan + sumbernya (status DATA/LIT), titik, kotak teluk, referensi
 scripts/oceanlib.py    semua rumus (T0, prisma, flushing, U, h/U³, ρ TEOS-10, N², termoklin, Godin, spektrum, lag-korelasi)
 scripts/download.py    unduh D2/D4/D6/D7 + catat manifest (produk, ID, versi, domain, periode, tanggal unduh)
-scripts/pipeline.py    data/raw → docs/data/*.json   (--demo untuk data sintetis)
+scripts/pipeline.py    data/raw → docs/data/*.json
 content/               teks tim: ringkasan (≤300 kata), uji klaim, prediksi H3, skenario H8, dataset, metode
 docs/                  situs GitHub Pages (index.html, css, js, data)
 ppt/build_ppt.js       PPT dari docs/data → ppt/Kelompok14_TelukAmbonDalam.pptx
@@ -24,16 +23,13 @@ data/raw/              data mentah (tidak di-commit, kecuali manifest.json)
 
 ```bash
 pip install -r requirements.txt
-python scripts/download.py all          # D6 GLORYS, D4 OSTIA, D7 ERA5 (perlu akun CMEMS & CDS)
-# D1 dan D8 unduh manual dari portal BIG:
-#   data/raw/D1_ambon.csv   kolom: time, sea_level (meter)   atau data/raw/D1_uhslc.csv (format UHSLC hourly)
-#   data/raw/D8_batnas.tif
-python scripts/pipeline.py               # menghasilkan docs/data/*.json
+python scripts/pipeline.py               # data/raw → docs/data/*.json (± 3 detik)
 cd ppt && npm install && node build_ppt.js
 python -m http.server -d docs 8000       # cek lokal di http://localhost:8000
 ```
 
-Nama variabel/ID CMEMS dan API pyTMD bisa berubah antar versi — cek dulu dan sesuaikan `download.py`.
+Berkas mentah ada di `data/raw/` dengan nama persis seperti diunduh (diatur di `config.yaml` → `berkas`).
+Tile BATNAS penuh (36 MB) tidak di-commit; pipeline otomatis memakai potongan `data/derived/D8_batnas_teluk_ambon.tif`.
 
 ## Publikasi (URL tanpa login)
 1. Push ke repositori **publik** GitHub.
@@ -57,6 +53,8 @@ Nama variabel/ID CMEMS dan API pyTMD bisa berubah antar versi — cek dulu dan s
 | Reprodusibel | `data/raw/manifest.json` + perintah di atas; satu gambar bisa dijalankan ulang di kelas |
 
 ## Hal yang masih harus diisi tim
-- Semua masukan berstatus **DEMO** di `config.yaml` (otomatis tergantikan bila `D8_batnas.tif` ada; periksa poligon & transek di QGIS).
+- Baca dan lengkapi sitasi R1–R3 di `config.yaml` (penulis, tahun, halaman) — nilai kedalaman ambang/cekungan bergantung padanya.
+- Nomor stasiun UHSLC dan tanggal unduh D1, D8, D9 (bertanda 'isi' di tabel dataset).
+- Unduh ulang profil WOD/Argo untuk Laut Banda (yang sekarang di 94,6°BT).
 - `content/*`: ringkasan, putusan klaim dan buktinya **setelah** melihat data asli; prediksi H3 yang sebenarnya; sitasi untuk nilai `LIT`.
 - Jangan menambah referensi yang belum dibaca sendiri (−10 poin per referensi fiktif/salah kutip).

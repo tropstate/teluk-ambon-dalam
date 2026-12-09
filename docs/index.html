@@ -4,164 +4,199 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teluk Ambon Dalam: pertukaran air di balik ambang</title>
-<meta name="claude:search" content="Dashboard WebGIS oseanografi pantai tentang pertukaran air Teluk Ambon Dalam melewati ambang Galala–Poka. Berisi peta interaktif bulanan, deret waktu pasut dengan analisis harmonik, uji klaim, kalkulator bagaimana-jika untuk kedalaman ambang, dan metode data. Tampilan krem dan biru tua bergaya laporan ilmiah.">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/600.css">
+<meta name="claude:search" content="Dashboard WebGIS oseanografi pantai tentang pertukaran air Teluk Ambon Dalam melewati ambang Galala–Poka. Berisi penampang teluk interaktif, peta batimetri dengan suhu permukaan, angin dan arus bulanan, kalender musim, deret waktu pasut dengan analisis harmonik, uji klaim, dan kalkulator bagaimana-jika kedalaman ambang. Tampilan biru tua dan krem bergaya laporan hidrografi.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/700.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/600.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div id="demo-banner" hidden>MODE DEMO — semua angka berasal dari data sintetis untuk uji tampilan, <b>bukan hasil penelitian</b>. Jalankan <code>python scripts/pipeline.py</code> dengan data asli.</div>
+<div id="demo-banner" hidden>MODE DEMO: angka sintetis, bukan hasil penelitian.</div>
 
 <header class="hero">
-  <div class="wrap">
-    <p class="eyebrow">Kelompok 14 · C. Sirkulasi teluk dan pantai</p>
-    <h1>Teluk Ambon Dalam: pertukaran air di balik ambang</h1>
-    <div class="chips"><span class="chip t1">T1 · Pasut &amp; sirkulasi</span><span class="chip t3">T3 · Mixing</span><span class="chip t4">T4 · Upwelling</span></div>
-    <div class="hero-grid">
-      <div class="q-card">
-        <p class="q-from">Pertanyaan pemangku kepentingan · Pemerintah Kota Ambon, kualitas air dan budidaya</p>
-        <p class="q-text">“Kualitas air Teluk Ambon Dalam terus memburuk. Apakah memperdalam atau melebarkan ambang akan memperbaiki pertukaran air, dan musim apa yang paling kritis bagi budidaya?”</p>
-      </div>
-      <div class="claim-card">
-        <p class="label-or">Klaim yang diuji</p>
-        <p class="claim-text">“Teluk Ambon Dalam tercemar karena ambang menghalangi pertukaran air.”</p>
-        <p class="verdict-line">Putusan kami: <span id="hero-verdict" class="verdict">…</span></p>
-      </div>
+  <div class="wrap hero-top">
+    <div class="hero-text">
+      <p class="eyebrow light">Kelompok 14 · Oseanografi Pantai · Sirkulasi teluk dan pantai</p>
+      <h1>Teluk Ambon Dalam: pertukaran air di balik ambang</h1>
+      <div class="chips"><span class="chip t1">T1 · Pasut &amp; sirkulasi</span><span class="chip t3">T3 · Mixing</span><span class="chip t4">T4 · Upwelling</span></div>
+    </div>
+    <div class="hero-q">
+      <p class="q-from">Pemerintah Kota Ambon · kualitas air dan budidaya</p>
+      <p class="q-text">“Apakah memperdalam atau melebarkan ambang akan memperbaiki pertukaran air, dan musim apa yang paling kritis bagi budidaya?”</p>
     </div>
   </div>
+
+  <div class="wrap">
+    <figure class="xsec">
+      <div class="xsec-head">
+        <div>
+          <p class="xsec-title">Penampang memanjang: Laut Banda → Teluk Ambon Luar → ambang → Teluk Ambon Dalam</p>
+          <p class="xsec-sub" id="xsec-sub"></p>
+        </div>
+        <div class="month-pick" id="hero-months" role="tablist" aria-label="Pilih bulan"></div>
+      </div>
+      <div class="xsec-fig" id="xsec"></div>
+      <figcaption class="xsec-cap" id="xsec-cap"></figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap kpis" id="kpis"></div>
 </header>
 
 <nav class="topnav" id="topnav">
   <div class="wrap">
-    <a href="#ringkasan">1 Ringkasan</a><a href="#peta">2 Peta</a><a href="#deret">3 Deret waktu</a><a href="#prediksi">4 Prediksi vs hasil</a><a href="#klaim">5 Uji klaim</a><a href="#kalkulator">6 Bagaimana jika</a><a href="#skenario">7 Skenario H8</a><a href="#metode">8 Metode &amp; data</a>
+    <a href="#ringkasan">Ringkasan</a><a href="#peta">Peta</a><a href="#musim">Musim</a><a href="#deret">Pasut</a><a href="#prediksi">Prediksi vs hasil</a><a href="#klaim">Uji klaim</a><a href="#kalkulator">Bagaimana jika</a><a href="#hitungan">Hitungan B3</a><a href="#skenario">Skenario H8</a><a href="#metode">Metode &amp; data</a>
   </div>
 </nav>
 
-<main class="wrap">
-
-<section id="ringkasan">
-  <p class="eyebrow">1 · Ringkasan untuk pemangku kepentingan</p>
-  <h2>Jawaban singkat untuk Pemerintah Kota dan pembudidaya</h2>
-  <div class="summary-card">
-    <div id="summary" class="prose"></div>
-    <p class="wordcount" id="wordcount"></p>
+<main>
+<section id="ringkasan" class="band">
+  <div class="wrap sum-grid">
+    <div>
+      <p class="eyebrow">1 · Ringkasan untuk pemangku kepentingan</p>
+      <h2>Jawaban dalam bahasa sehari-hari</h2>
+      <p class="wordcount" id="wordcount"></p>
+    </div>
+    <div class="summary-card"><div id="summary" class="prose"></div></div>
   </div>
 </section>
 
-<section id="peta">
-  <p class="eyebrow">2 · Peta interaktif</p>
-  <h2>Ambang Galala–Poka dan air di luar teluk, bulan demi bulan</h2>
-  <div class="map-grid">
-    <div class="map-box"><div id="map"></div></div>
-    <aside class="panel">
-      <label class="ctl">Lapisan
-        <select id="layer-select"></select>
-      </label>
-      <label class="ctl">Bulan: <b id="month-label">Jan</b>
-        <input type="range" id="month" min="0" max="11" value="0" step="1">
-      </label>
-      <button id="play" class="btn ghost" type="button">▶ Putar 12 bulan</button>
-      <div id="layer-info" class="layer-info"></div>
-      <p class="fine">Klik titik untuk nilai. Koordinat kursor di pojok kiri bawah peta. Garis oranye: transek ambang; garis putus-putus: poligon kerja teluk dalam (dari config, dirapikan dari D8).</p>
+<section id="peta" class="band tint">
+  <div class="wrap">
+    <p class="eyebrow">2 · Peta interaktif</p>
+    <h2>Batimetri, suhu permukaan, angin, dan arus bulan demi bulan</h2>
+  </div>
+  <div class="wrap map-wrap">
+    <div id="map"></div>
+    <aside class="map-panel" id="map-panel">
+      <div class="mp-month"><span>Bulan</span><b id="month-label">Jan</b></div>
+      <input type="range" id="month" min="0" max="11" value="0" step="1" aria-label="Bulan">
+      <button id="play" class="btn small" type="button">▶ Putar</button>
+      <fieldset class="layers" id="layer-toggles"><legend>Lapisan</legend></fieldset>
+      <div id="map-readout" class="readout"></div>
+      <div id="map-legend" class="legend"></div>
     </aside>
   </div>
-  <div class="two-col">
-    <div class="card"><h3>Profil suhu &amp; densitas di luar teluk — <span id="prof-month">Jan</span> <small class="fine">(garis putus: kedalaman ambang)</small></h3><div id="chart-profile" class="chart"></div></div>
-    <div class="card"><h3>Termoklin musiman vs kedalaman ambang</h3><div id="chart-tc" class="chart"></div></div>
-  </div>
+  <div class="wrap"><p class="fine" id="map-note"></p></div>
 </section>
 
-<section id="deret">
-  <p class="eyebrow">3 · Stasiun dan deret waktu</p>
-  <h2>Muka laut stasiun Ambon (D1): mentah, prediksi, residu, terfilter</h2>
-  <div class="stat-row" id="qc-row"></div>
-  <div class="tabs" role="tablist" id="series-tabs">
-    <button class="tab active" data-tab="ts">Deret waktu</button>
-    <button class="tab" data-tab="harm">Harmonik</button>
-    <button class="tab" data-tab="spec">Spektrum</button>
-    <button class="tab" data-tab="lag">Lag-korelasi</button>
-  </div>
-  <div class="tabpane active" data-pane="ts">
-    <div class="card"><div id="chart-tide" class="chart tall"></div></div>
-    <div class="card"><div id="chart-resid" class="chart"></div></div>
-  </div>
-  <div class="tabpane" data-pane="harm">
+<section id="musim" class="band">
+  <div class="wrap">
+    <p class="eyebrow">Analisis musim (T2 · T4)</p>
+    <h2 id="musim-title">Kapan air dasar diperbarui, kapan terperangkap</h2>
+    <div class="cal card" id="calendar"></div>
     <div class="two-col">
-      <div class="card"><div id="chart-harm" class="chart"></div></div>
-      <div class="card"><div class="table-wrap"><table id="harm-table"></table></div></div>
-    </div>
-  </div>
-  <div class="tabpane" data-pane="spec"><div class="card"><div id="chart-spec" class="chart tall"></div></div></div>
-  <div class="tabpane" data-pane="lag"><div class="card"><div id="chart-lag" class="chart"></div><p class="fine" id="lag-note"></p></div></div>
-</section>
-
-<section id="prediksi">
-  <p class="eyebrow">4 · Prediksi vs hasil</p>
-  <h2>Prediksi H3 yang dikunci, dibandingkan dengan data</h2>
-  <p class="lede" id="pred-note"></p>
-  <div class="card"><div class="table-wrap"><table id="pred-table"></table></div></div>
-</section>
-
-<section id="klaim">
-  <p class="eyebrow">5 · Uji klaim</p>
-  <h2 id="claim-title">Putusan</h2>
-  <div class="claim-verdict-card"><span id="claim-verdict" class="verdict big"></span><p id="claim-reason"></p></div>
-  <div class="evidence" id="evidence"></div>
-  <p class="fine" id="claim-limit"></p>
-</section>
-
-<section id="kalkulator">
-  <p class="eyebrow">6 · Kalkulator “bagaimana jika”</p>
-  <h2>Apa yang terjadi bila ambang diperdalam atau dilebarkan?</h2>
-  <p class="lede">Nilai bawaan dari data lokasi (results.json). Rumus sama dengan <code>scripts/oceanlib.py</code>.</p>
-  <div class="calc-grid">
-    <div class="card" id="calc-inputs"></div>
-    <div class="card">
-      <div class="calc-head"><h3>Hasil</h3>
-        <label class="toggle"><input type="checkbox" id="hide-results"> Sembunyikan hasil (tebak arah dulu)</label>
-        <button class="btn ghost" id="calc-reset" type="button">Atur ulang</button></div>
-      <div id="calc-out"></div>
-      <div id="calc-reveal" hidden><button class="btn" id="reveal-btn" type="button">Tampilkan hasil</button></div>
+      <div class="card"><h3>Suhu harian di luar teluk: permukaan vs kedalaman ambang</h3><div id="chart-daily" class="chart"></div></div>
+      <div class="card"><h3>Profil suhu dan σ₀ di Teluk Ambon Luar · <span id="prof-month">Jan</span></h3><div id="chart-profile" class="chart"></div></div>
     </div>
   </div>
 </section>
 
-<section id="skenario">
-  <p class="eyebrow">7 · Skenario tambahan (H8)</p>
-  <h2 id="scen-title">Skenario tambahan</h2>
-  <div class="card" id="scenario"></div>
-</section>
-
-<section id="hitungan">
-  <p class="eyebrow">Hitungan wajib B3</p>
-  <h2>Empat hitungan: rumus, satuan, masukan bersumber, hasil</h2>
-  <div id="calcs" class="calcs"></div>
-</section>
-
-<section id="metode">
-  <p class="eyebrow">8 · Metode dan data</p>
-  <h2>Dataset, langkah, keterbatasan, repositori, pembagian kerja</h2>
-  <div class="card"><div class="table-wrap"><table id="ds-table"></table></div></div>
-  <div class="two-col">
-    <div class="card"><h3>Langkah</h3><ol id="steps"></ol></div>
-    <div class="card"><h3>Keterbatasan</h3><ul id="limits"></ul></div>
+<section id="deret" class="band tint">
+  <div class="wrap">
+    <p class="eyebrow">3 · Stasiun dan deret waktu</p>
+    <h2>Muka laut stasiun Ambon (D1): mentah, prediksi, residu, terfilter</h2>
+    <div class="stat-row" id="qc-row"></div>
+    <div class="tabs" role="tablist" id="series-tabs">
+      <button class="tab active" data-tab="ts">Deret waktu</button>
+      <button class="tab" data-tab="harm">Harmonik</button>
+      <button class="tab" data-tab="spec">Spektrum</button>
+      <button class="tab" data-tab="lag">Lag-korelasi</button>
+    </div>
+    <div class="tabpane active" data-pane="ts">
+      <div class="card"><div id="chart-tide" class="chart tall"></div></div>
+      <div class="card"><div id="chart-resid" class="chart"></div></div>
+    </div>
+    <div class="tabpane" data-pane="harm">
+      <div class="two-col">
+        <div class="card"><div id="chart-harm" class="chart"></div></div>
+        <div class="card"><div class="table-wrap"><table id="harm-table"></table></div></div>
+      </div>
+    </div>
+    <div class="tabpane" data-pane="spec"><div class="card"><div id="chart-spec" class="chart tall"></div></div></div>
+    <div class="tabpane" data-pane="lag"><div class="card"><div id="chart-lag" class="chart"></div><p class="fine" id="lag-note"></p></div></div>
   </div>
-  <div class="two-col">
-    <div class="card"><h3>Pembagian kerja</h3><ul id="team"></ul></div>
-    <div class="card"><h3>Reproduksi</h3><p>Repositori: <a id="repo" target="_blank" rel="noopener"></a></p>
+</section>
+
+<section id="prediksi" class="band">
+  <div class="wrap">
+    <p class="eyebrow">4 · Prediksi vs hasil</p>
+    <h2>Prediksi H3 yang dikunci, dibandingkan dengan data</h2>
+    <p class="lede" id="pred-note"></p>
+    <div class="card"><div class="table-wrap"><table id="pred-table"></table></div></div>
+  </div>
+</section>
+
+<section id="klaim" class="band dark">
+  <div class="wrap">
+    <p class="eyebrow light">5 · Uji klaim</p>
+    <h2 id="claim-title"></h2>
+    <div class="verdict-row"><span id="claim-verdict" class="verdict big"></span><p id="claim-reason"></p></div>
+    <div class="evidence" id="evidence"></div>
+    <p class="fine light" id="claim-limit"></p>
+  </div>
+</section>
+
+<section id="kalkulator" class="band">
+  <div class="wrap">
+    <p class="eyebrow">6 · Kalkulator “bagaimana jika”</p>
+    <h2>Apa yang terjadi bila ambang diperdalam atau dilebarkan?</h2>
+    <p class="lede">Nilai bawaan dari data lokasi (<code>results.json</code>); rumus sama dengan <code>scripts/oceanlib.py</code>.</p>
+    <div class="calc-grid">
+      <div class="card" id="calc-inputs"></div>
+      <div class="card">
+        <div class="calc-head"><h3>Hasil</h3>
+          <label class="toggle"><input type="checkbox" id="hide-results"> Sembunyikan hasil (tebak arah dulu)</label>
+          <button class="btn ghost small" id="calc-reset" type="button">Atur ulang</button></div>
+        <div id="calc-out"></div>
+        <div id="calc-reveal" hidden><button class="btn" id="reveal-btn" type="button">Tampilkan hasil</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hitungan" class="band tint">
+  <div class="wrap">
+    <p class="eyebrow">Hitungan wajib B3</p>
+    <h2>Empat hitungan: rumus, satuan, masukan bersumber, hasil</h2>
+    <div id="calcs" class="calcs"></div>
+  </div>
+</section>
+
+<section id="skenario" class="band">
+  <div class="wrap">
+    <p class="eyebrow">7 · Skenario tambahan (H8)</p>
+    <h2 id="scen-title">Skenario tambahan</h2>
+    <div class="card" id="scenario"></div>
+  </div>
+</section>
+
+<section id="metode" class="band tint">
+  <div class="wrap">
+    <p class="eyebrow">8 · Metode dan data</p>
+    <h2>Dataset, langkah, keterbatasan, repositori, pembagian kerja</h2>
+    <div class="card"><div class="table-wrap"><table id="ds-table"></table></div></div>
+    <div class="two-col">
+      <div class="card"><h3>Langkah</h3><ol id="steps"></ol></div>
+      <div class="card"><h3>Keterbatasan</h3><ul id="limits"></ul></div>
+    </div>
+    <div class="card"><h3>Referensi literatur (masukan berstatus LIT)</h3><ul id="refs" class="refs"></ul></div>
+    <div class="two-col">
+      <div class="card"><h3>Pembagian kerja</h3><ul id="team"></ul></div>
+      <div class="card"><h3>Reproduksi</h3><p>Repositori: <a id="repo" target="_blank" rel="noopener"></a></p>
 <pre><code>pip install -r requirements.txt
-python scripts/download.py      # unduh D1–D9, catat manifest
 python scripts/pipeline.py      # data/raw → docs/data/*.json
-node ppt/build_ppt.js           # PPT dari berkas yang sama</code></pre>
-      <p class="fine" id="build-info"></p></div>
+cd ppt && npm install && node build_ppt.js</code></pre>
+        <p class="fine" id="build-info"></p></div>
+    </div>
   </div>
 </section>
 </main>
-<footer class="wrap foot">Kelompok 14 · Oseanografi Pantai · Semua angka dibaca dari <code>docs/data/*.json</code> yang dihasilkan <code>scripts/pipeline.py</code>.</footer>
+<footer class="foot"><div class="wrap">Kelompok 14 · Oseanografi Pantai · Semua angka dibaca dari <code>docs/data/*.json</code> yang dihasilkan <code>scripts/pipeline.py</code>.</div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly.min.js"></script>

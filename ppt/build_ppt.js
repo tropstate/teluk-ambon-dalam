@@ -39,7 +39,7 @@ pres.defineSlideMaster({ title: "GELAP", background: { color: C.text1 },
     { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.7, w: 12.1, h: 0.9, fontSize: 30, bold: true, color: C.background1, valign: "top", align: "left" }, text: "" } }],
   slideNumber: { x: 12.4, y: 7.0, fontSize: 10, color: "9FB0BF" } });
 
-const demoTag = (s, dark = false) => { if (meta.demo) s.addText("DEMO — data sintetis, bukan hasil", { x: 9.2, y: 0.3, w: 3.6, h: 0.35, fontSize: 11, bold: true, color: "FFFFFF", fill: { color: HEX.accent2 }, align: "center", isTextBox: true, objectName: "demo-tag" }); };
+const demoTag = (s, dark = false) => { if (meta.demo === true) s.addText("DEMO — data sintetis, bukan hasil", { x: 9.2, y: 0.3, w: 3.6, h: 0.35, fontSize: 11, bold: true, color: "FFFFFF", fill: { color: HEX.accent2 }, align: "center", isTextBox: true, objectName: "demo-tag" }); };
 const card = (s, x, y, w, h, fill = "FBF9F4", name = "card") => s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.08, fill: { color: fill }, line: { color: "DDD5C6", width: 0.75 }, objectName: name });
 const stat = (s, x, y, w, value, label, color = HEX.dk1) => {
   card(s, x, y, w, 1.55);
@@ -104,10 +104,10 @@ s.addNotes("Inti cerita: pasut menukar lapisan atas dengan cepat; ambang dangkal
 // ---------- 4. Data ----------
 s = pres.addSlide({ masterName: "ISI", sectionTitle: "Mekanisme" });
 s.addText("B2 · DATA", { placeholder: "eyebrow" });
-s.addText("Tujuh dataset publik, diolah dengan kode di repositori", { placeholder: "title" });
+s.addText("Data publik yang diunduh tim, diolah dengan kode di repositori", { placeholder: "title" });
 const rows = [["Kode", "Produk", "Dipakai untuk"].map((t) => ({ text: t, options: { bold: true, color: "FFFFFF", fill: { color: HEX.dk1 } } })),
-  ...DS.data.map((d) => [d.kode, d.produk, d.dipakai_untuk].map((t, i) => ({ text: t, options: { bold: i === 0 } })))];
-s.addTable(rows, { x: 0.6, y: 1.85, w: 12.1, colW: [1.0, 4.3, 6.8], fontSize: 13, color: HEX.dk1, fill: { color: "FBF9F4" }, border: { type: "solid", color: "DDD5C6", pt: 0.75 }, rowH: 0.42 });
+  ...DS.data.map((d) => [d.kode, d.produk, d.dipakai_untuk.length > 90 ? d.dipakai_untuk.slice(0, 88) + "…" : d.dipakai_untuk].map((t, i) => ({ text: t, options: { bold: i === 0 } })))];
+s.addTable(rows, { x: 0.6, y: 1.85, w: 12.1, colW: [1.0, 4.3, 6.8], fontSize: 13, color: HEX.dk1, fill: { color: "FBF9F4" }, border: { type: "solid", color: "DDD5C6", pt: 0.75 }, rowH: 0.4, fontSize: 12 });
 s.addText(`QC D1: ${H.qc.n_gap} jam gap, ${H.qc.n_spike} spike dibuang, datum MSL ${H.qc.mulai} s.d. ${H.qc.selesai}`, { x: 0.6, y: 6.6, w: 12, h: 0.35, fontSize: 12, color: HEX.dk2, isTextBox: true, margin: 0 });
 demoTag(s);
 s.addNotes("Sebut produk, ID, versi, domain, periode tercatat di dashboard bagian 8 dan di manifest.");
@@ -134,8 +134,8 @@ s.addText("Empat hitungan, satu kesimpulan: ambang memisahkan dua lapisan", { pl
 const cs = [
   [`${fmt(T.T0_dalam_menit, 1)} menit`, "T₀ teluk dalam", `vs M2 12,42 jam → tidak resonan (T₀ teluk luar ${fmt(T.T0_luar_menit, 1)} menit)`, HEX.accent3],
   [`${fmt(T.Tf_purnama, 1)} hari`, "Flushing time lapisan atas", `prisma ${fmt(T.prisma_juta, 1)} juta m³ = ${fmt(T.PV_persen, 0)}% volume (purnama); ${fmt(T.Tf_rata, 1)} hari pasut rata-rata`, HEX.accent1],
-  [`${fmt(T.sh_ambang)} vs ${fmt(T.sh_cekungan)}`, "log₁₀(h/U³) ambang vs cekungan", `U ambang ≈ ${fmt(T.U_ambang)} m/s; ambang tercampur, cekungan dapat berlapis (kritis ≈ 2,7)`, HEX.accent4],
-  [`${fmt(T.ztc_min, 0)} m`, `Termoklin luar terdangkal (${T.bulan_ztc_min})`, `ambang ${fmt(T.h_ambang, 0)} m; air lebih padat di kedalaman ambang: ${T.bulan_pembaruan}`, HEX.accent2]];
+  [`${fmt(T.sh_ambang)} vs ${fmt(T.sh_cekungan)}`, "log₁₀(h/U³) ambang vs cekungan", `U ambang ≈ ${fmt(T.U_ambang)} m/s; cekungan jelas berlapis, ambang di sekitar batas 2,7 (transisi)`, HEX.accent4],
+  [`${fmt(T.ztc_min, 0)} m`, `Termoklin luar terdangkal (${T.bulan_ztc_min})`, `tetap ${fmt(T.gap_tc, 0)} m di bawah ambang; air lebih padat di ${fmt(T.h_ambang, 0)} m: ${T.bulan_pembaruan}`, HEX.accent2]];
 cs.forEach(([v, l, d, col], i) => {
   const x = 0.6 + (i % 2) * 6.15, y = 1.85 + Math.floor(i / 2) * 2.45;
   card(s, x, y, 5.95, 2.25);
@@ -151,8 +151,8 @@ s.addNotes("Setiap anggota harus bisa menjelaskan asal masukan tiap hitungan (li
 // ---------- 7. Musim ----------
 s = pres.addSlide({ masterName: "ISI", sectionTitle: "Hasil" });
 s.addText("B4 · MUSIM KRITIS", { placeholder: "eyebrow" });
-s.addText(`Air dasar baru masuk hanya pada ${T.bulan_pembaruan}`, { placeholder: "title" });
-const tc = M.lapisan.ztc.titik.profil_luar, rho = M.lapisan.rho_ambang.titik.profil_luar;
+s.addText(`Air dasar diperbarui ${T.bulan_pembaruan}; paling kritis ${T.bulan_kritis}`, { placeholder: "title" });
+const tc = M.musim.ztc, rho = M.musim.rho_anom;
 s.addChart(pres.charts.LINE, [{ name: "Termoklin luar teluk (m)", labels: M.bulan, values: tc }, { name: "Kedalaman ambang (m)", labels: M.bulan, values: M.bulan.map(() => P.h_ambang) }],
   Object.assign({ x: 0.6, y: 1.8, w: 6.2, h: 4.9, chartColors: [HEX.accent5, HEX.dk1], lineSize: 2, lineDataSymbolSize: 7, valAxisOrientation: "maxMin", valAxisMinVal: 0,
     showTitle: true, title: "Kedalaman (m), sumbu terbalik", titleFontSize: 13, titleColor: "12293D", showLegend: true, legendPos: "b", legendFontSize: 11 }, chartText));
@@ -160,7 +160,7 @@ s.addChart(pres.charts.BAR, [{ name: "Anomali ρ di kedalaman ambang", labels: M
   Object.assign({ x: 7.0, y: 1.8, w: 5.7, h: 4.9, barDir: "col", chartColors: [HEX.accent2], invertedColors: [HEX.accent3], showValue: false,
     showTitle: true, title: "Anomali ρ pada kedalaman ambang (kg/m³)", titleFontSize: 13, titleColor: "12293D", showLegend: false, valAxisLabelFormatCode: "0.0", barGapWidthPct: 40 }, chartText));
 demoTag(s);
-s.addNotes("Batang positif = air luar lebih padat di kedalaman ambang → bisa menyusup ke dasar teluk dalam. Bulan di antara periode ini = air dasar paling lama terperangkap.");
+s.addNotes(`Batang positif = air luar lebih padat di kedalaman ambang → bisa menyusup ke dasar teluk dalam (musim timur: angin kuat, SPL turun ${fmt(T.dT_ambang, 1)} °C, muka laut turun). Bulan kritis ${T.bulan_kritis}: indeks Q/U³ tertinggi (pemanasan kuat, angin lemah). Termoklin rata-rata bulanan tidak pernah naik ke ${fmt(T.h_ambang, 0)} m — di sinilah teori sederhana gagal; literatur R3: gelombang internal pasut mengangkat air hingga dari 200 m.`);
 
 // ---------- 8. Prediksi vs hasil ----------
 s = pres.addSlide({ masterName: "ISI", sectionTitle: "Hasil" });
@@ -171,7 +171,7 @@ const pr = [["Besaran", "Prediksi H3", "Hasil data", "Selisih"].map((t) => ({ te
     return [p.besaran, `${fmt(p.prediksi)} ${p.satuan}`, `${fmt(v)} ${p.satuan}`, d === null ? "–" : `${d > 0 ? "+" : ""}${fmt(d)} (${d > 0 ? "+" : ""}${fmt(100 * d / p.prediksi, 0)}%)`]
       .map((t, i) => ({ text: t, options: { bold: i === 2, align: i ? "right" : "left", color: i === 3 ? (d > 0 ? "8A3615" : "1D4466") : HEX.dk1 } })); })];
 s.addTable(pr, { x: 0.6, y: 1.85, w: 12.1, colW: [4.6, 2.5, 2.5, 2.5], fontSize: 15, color: HEX.dk1, fill: { color: "FBF9F4" }, border: { type: "solid", color: "DDD5C6", pt: 0.75 }, rowH: 0.55 });
-s.addText("Teori sederhana gagal di sini: prisma pasut mengasumsikan teluk tercampur sempurna, padahal air di bawah ambang tidak ikut terbilas.", { x: 0.6, y: 5.6, w: 12.1, h: 0.9, fontSize: 15, italic: true, color: HEX.dk2, isTextBox: true, margin: 0 });
+s.addText(`Teori sederhana gagal di sini: termoklin rata-rata bulanan tetap ${fmt(T.gap_tc, 0)} m di bawah ambang, padahal air dasar tetap diperbarui — oleh gelombang internal pasut yang tidak terlihat di data bulanan.`, { x: 0.6, y: 5.6, w: 12.1, h: 0.9, fontSize: 15, italic: true, color: HEX.dk2, isTextBox: true, margin: 0 });
 demoTag(s);
 s.addNotes("Isi penjelasan selisih dari content/predictions_h3.json.");
 
@@ -196,7 +196,7 @@ s = pres.addSlide({ masterName: "GELAP", sectionTitle: "Penutup" });
 s.addText("B5 · REKOMENDASI", { placeholder: "eyebrow" });
 s.addText("Kurangi beban dari darat dulu; ukur air dasar sebelum mengubah ambang", { placeholder: "title", fontSize: 26 });
 const recs = [["Pemerintah kota", "Memperdalam/melebarkan ambang tidak mengubah flushing lapisan atas (P = A·R); manfaatnya hanya untuk air dasar dan harus diuji model 3D dulu."],
-  ["Pembudidaya", `Waspadai bulan di antara periode pembaruan (${T.bulan_pembaruan}); kurangi kepadatan, jaring jangan terlalu dalam.`],
+  ["Pembudidaya", `Paling berisiko ${T.bulan_kritis}, lalu air dasar terperangkap ${T.bulan_stagnan}; kurangi kepadatan, pantau oksigen, jaring jangan dekat dasar.`],
   ["Data lapangan", "CTD + oksigen bulanan permukaan–dasar di cekungan; ADCP di selat Galala–Poka satu siklus purnama–perbani; muka air di kepala teluk."]];
 recs.forEach(([h, t], i) => {
   const y = 1.95 + i * 1.6;
@@ -205,7 +205,7 @@ recs.forEach(([h, t], i) => {
   s.addText(h, { x: 1.45, y, w: 11, h: 0.45, fontSize: 18, bold: true, color: "7FD3C8", isTextBox: true, margin: 0 });
   s.addText(t, { x: 1.45, y: y + 0.45, w: 11.2, h: 0.95, fontSize: 15, color: "FFFFFF", isTextBox: true, margin: 0, valign: "top" });
 });
-s.addText(`Keterbatasan: ${ME.keterbatasan[0]}`, { x: 0.6, y: 6.6, w: 11.5, h: 0.4, fontSize: 11, color: "9FB0BF", isTextBox: true, margin: 0 });
+s.addText(`Keterbatasan utama: ${ME.keterbatasan[0]}`, { x: 0.6, y: 6.6, w: 11.5, h: 0.4, fontSize: 11, color: "9FB0BF", isTextBox: true, margin: 0 });
 demoTag(s, true);
 s.addNotes("Akhiri dengan jawaban awam, lalu pindah ke demo dashboard.");
 

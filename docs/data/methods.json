@@ -1,16 +1,21 @@
 {
   "langkah": [
-    "Unduh data D1–D9 (scripts/download.py) dan catat produk, ID, versi, domain, periode, tanggal unduh.",
-    "D1: QC (gap eksplisit, spike median±5·MAD, datum = MSL periode), analisis harmonik utide dengan koreksi nodal.",
-    "Residu = observasi − prediksi harmonik; filter Godin (24-24-25 jam) untuk sinyal > 2 hari; spektrum Welch.",
-    "D8: luas, volume, kedalaman rata-rata teluk dalam (poligon) dan penampang transek ambang.",
-    "D6/D9: klimatologi bulanan T, S di luar teluk → ρ (TEOS-10), N², kedalaman termoklin, ρ pada kedalaman ambang.",
+    "Unduh D1 (UHSLC), D4 (OSTIA), D6 (GLORYS bulanan & harian), D7 (ERA5), D8 (BATNAS), D9 (WOD). Metadata (produk, ID, versi, domain, periode, tanggal unduh) dibaca otomatis dari berkas.",
+    "D1: pilih 12 bulan terlengkap (Sep 2025–Agu 2026), QC gap & spike (median bergerak ± 5·MAD pada residu), datum = MSL periode, harmonik utide dengan koreksi nodal.",
+    "Residu = observasi − prediksi; filter Godin 24-24-25 jam; spektrum Welch; lag-korelasi dengan tegangan angin ERA5 setelah variasi > 31 hari dibuang.",
+    "D8: sel BATNAS berair dalam kotak teluk dalam/luar → komponen terhubung terbesar → luas, panjang sumbu utama, lebar rata-rata, kedalaman teluk luar; penampang memanjang mulut–ambang–kepala teluk.",
+    "D6: profil T-S bulanan di sel GLORYS Teluk Ambon Luar → σ₀ (TEOS-10), N², termoklin (|dT/dz| maks), σ₀ dan T pada kedalaman ambang; arus permukaan; suhu harian di kedalaman ambang.",
+    "D7 & D4: angin, fluks panas bersih (ssr+str+slhf+sshf), SPL bulanan; indeks stabilitas Q/U₁₀³ (≈ 1/panjang Monin–Obukhov) untuk bulan kritis.",
     "Hitungan B3 dengan scripts/oceanlib.py → docs/data/results.json; dashboard dan PPT membaca berkas yang sama."
   ],
   "keterbatasan": [
-    "GLORYS 1/12° (~9 km) tidak meresolusi Teluk Ambon Dalam; profil hanya mewakili air di luar teluk.",
-    "Metode prisma pasut mengasumsikan teluk tercampur sempurna; tidak berlaku untuk air di bawah ambang.",
+    "BATNAS (sel ~185 m) tidak meresolusi selat Galala–Poka dan menampilkan teluk dalam hanya sedalam ~6 m; kedalaman ambang & cekungan memakai literatur (R1, R2).",
+    "GLORYS 1/12° (~9 km) tidak meresolusi Teluk Ambon Dalam; profil mewakili air di Teluk Ambon Luar.",
+    "Metode prisma pasut mengasumsikan teluk tercampur sempurna; tidak berlaku untuk air di bawah kedalaman ambang.",
     "Kecepatan di ambang diturunkan dari prisma (aliran sinusoidal), bukan diukur.",
+    "Periode D1 (Sep 2025–Agu 2026) berbeda tahun dengan D4/D6/D7 (2025); perbandingan musiman memakai bulan kalender. Lag-korelasi hanya 110 hari tumpang-tindih.",
+    "ERA5 diunduh tiap 6 jam; rerata fluks panas memakai 4 sampel per hari.",
+    "Profil WOD (D9) yang diunduh berada di 94,6°BT (Samudra Hindia), tidak dipakai — perlu unduh ulang untuk Laut Banda.",
     "Tidak ada data oksigen terlarut atau beban limbah publik untuk teluk dalam."
   ]
 }

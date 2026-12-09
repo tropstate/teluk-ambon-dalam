@@ -1,11 +1,13 @@
-**Apakah ambang membuat Teluk Ambon Dalam tercemar?** Sebagian saja.
+**Apakah ambang membuat Teluk Ambon Dalam tercemar?** Hanya sebagian.
 
-Air permukaan Teluk Ambon Dalam ternyata berganti cukup cepat. Setiap kali pasang, sekitar {{PV_persen}}% volume teluk masuk dan keluar lewat selat Galala–Poka. Dengan laju itu, lapisan atas teluk terbilas kira-kira dalam **{{Tf_purnama}} hari** saat pasang purnama dan **{{Tf_rata}} hari** pada pasut biasa. Jadi untuk air permukaan, ambang bukan penghalang utama.
+**Air permukaan berganti cukup cepat.** Setiap pasang purnama, sekitar {{PV_persen}}% air teluk dalam keluar-masuk lewat selat Galala–Poka. Lapisan atas terbilas dalam kira-kira **{{Tf_purnama}} hari** saat purnama dan **{{Tf_rata}} hari** pada pasut biasa. Untuk air permukaan, ambang bukan penghalang utama.
 
-Masalahnya ada di **air bagian bawah**. Selat Galala–Poka hanya sedalam sekitar {{h_ambang}} m, sedangkan cekungan teluk lebih dalam. Arus pasut sangat kuat di selat sehingga airnya teraduk, tetapi di cekungan arusnya lemah, sehingga air dasar bisa diam berminggu-minggu dan kehabisan oksigen. Air dasar itu hanya diganti ketika air laut di luar teluk cukup berat (dingin dan asin) pada kedalaman ambang. Menurut data kami, kondisi itu paling mungkin terjadi pada bulan **{{bulan_pembaruan}}**, saat musim timur mengangkat air dingin dari Laut Banda.
+**Air dasar yang terjebak.** Selat Galala–Poka hanya sedalam sekitar {{h_ambang}} m, sedangkan cekungan teluk dalam rata-rata {{h_dalam}} m dan paling dalam sekitar {{h_maks_dalam}} m. Arus pasut di cekungan terlalu lemah untuk mengaduk air sampai dasar, sehingga air di bawah kedalaman ambang bisa diam lama dan kehabisan oksigen. Air dasar itu hanya diganti oleh air laut luar yang lebih dingin dan berat. Data kami menunjukkan air seperti itu tersedia di kedalaman ambang pada **{{bulan_pembaruan}}**, saat angin musim timur bertiup paling kencang, suhu laut turun sekitar {{dT_ambang}} °C, dan muka laut turun.
 
-**Untuk pemerintah kota:** memperdalam atau melebarkan ambang memang menambah pertukaran, tetapi tidak menghapus penyebab pencemaran: limbah dan sedimen dari darat. Mengurangi beban dari darat tetap langkah pertama.
+**Musim paling kritis untuk budidaya:** **{{bulan_kritis}}**, ketika angin paling lemah dibanding panas yang diterima laut, sehingga lapisan air paling stabil, lalu berlanjut sepanjang musim barat (**{{bulan_stagnan}}**) tanpa pembaruan air dasar.
 
-**Untuk pembudidaya:** waspadai bulan-bulan di antara periode pembaruan air dasar, ketika air dasar paling lama terperangkap; kurangi kepadatan dan jangan menurunkan jaring terlalu dalam.
+**Untuk pemerintah kota:** memperdalam atau melebarkan ambang tidak mempercepat pembilasan permukaan, karena laju itu ditentukan luas teluk dan tunggang pasut. Mengurangi limbah dan sedimen dari darat tetap langkah utama.
 
-**Yang belum pasti:** data satelit dan model terlalu kasar untuk teluk sekecil ini. Kami merekomendasikan pengukuran suhu, salinitas, dan oksigen dari permukaan sampai dasar di teluk dalam setiap bulan, serta pengukuran arus di selat selama satu siklus purnama–perbani.
+**Untuk pembudidaya:** kurangi kepadatan dan pantau oksigen pada {{bulan_kritis}} dan sepanjang {{bulan_stagnan}}; jangan menurunkan jaring terlalu dekat dasar.
+
+**Yang belum pasti:** data satelit dan model terlalu kasar untuk teluk ini, dan peta batimetri nasional belum menggambarkan selat dengan benar. Diperlukan pengukuran suhu, salinitas, dan oksigen bulanan sampai dasar, serta pengukuran arus di selat.
